@@ -17,6 +17,7 @@ namespace motion_planning::utils
   {
     return radians * (180.0 / M_PI); //
   }
+
 } // namespace motion_planning::utils
 
 #endif

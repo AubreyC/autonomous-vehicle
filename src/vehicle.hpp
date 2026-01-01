@@ -2,40 +2,47 @@
 #ifndef VEHICLE_HPP
 #define VEHICLE_HPP
 
-#include <Eigen/Dense> // Includes most common Eigen types and algorithms
+#include <Eigen/Dense>
 
 namespace motion_planning
 {
+  struct VehicleControl
+  {
+    double sterring{};
+    double accel{};
+  };
+
   class Vehicle
+
   {
   public:
     explicit Vehicle(const int vehicleId);
 
     Vehicle(
       const int vehicleId,
-      const float posX,
-      const float posY,
-      const float vel,
-      const float psi);
+      const double posX,
+      const double posY,
+      const double vel,
+      const double psi);
 
-    void step(float deltaTime, float accel, float steering);
+    void step(double deltaTime, const VehicleControl &control = {});
 
-    Eigen::Vector<float, 4> getState() const;
+    Eigen::Vector<double, 4> getState() const;
     int getVehicleId() const;
     int getCurrentLane() const;
-    Eigen::Vector<float, 2> getSize() const;
+    Eigen::Vector<double, 2> getSize() const;
 
   private:
-    static constexpr float kLenghtRear = 2.5;
-    static constexpr float kLenghtFront = 2.5;
-    static constexpr float kWidth = 2;
+    static constexpr double kLenghtRear = 2.5;
+    static constexpr double kLenghtFront = 2.5;
+    static constexpr double kWidth = 2;
 
     int mVehicleId{};
 
-    float mPosX{};
-    float mPosY{};
-    float mVel{};
-    float mPsi{};
+    double mPosX{};
+    double mPosY{};
+    double mVel{};
+    double mPsi{};
 
     int mLaneId{};
   };

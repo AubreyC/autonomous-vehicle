@@ -7,16 +7,6 @@
 
 using namespace motion_planning;
 
-// bool is_safe_to_change_lane{
-
-// };
-
-// const std::vector<Vehicle> get_concerned_vehicle()
-// {
-// }
-
-// const get_control(){};
-
 int main(int argc, char *argv[])
 {
   cv::Mat image(600, 600, CV_8UC3, cv::Scalar(255, 255, 255));
@@ -38,10 +28,11 @@ int main(int argc, char *argv[])
   {
     float accel = frameIdx < 100 ? 0.1 : 0.0;
     steer = steer + (frameIdx % 400 < 200 ? 0.002 : -0.002);
-    std::cout << "steer: " << steer << std::endl;
+
+    VehicleControl control{steer, accel};
     for (auto &vehicle : vehicles)
     {
-      vehicle.step(kDeltaTime, accel, steer);
+      vehicle.step(kDeltaTime, control);
     }
 
     // if (frameIdx % 1000 < 500)

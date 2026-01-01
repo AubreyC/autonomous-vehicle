@@ -16,7 +16,7 @@ namespace motion_planning
 
   {
   public:
-    explicit Vehicle(const int vehicleId);
+    explicit Vehicle(const int vehicleId = 0);
 
     Vehicle(
       const int vehicleId,

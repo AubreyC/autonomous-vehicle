@@ -1,0 +1,54 @@
+#include "highway.hpp"
+#include "logging.hpp"
+
+namespace motion_planning
+{
+  Highway::Highway(const int nbLanes, const double length, const std::vector<Vehicle> &vehicles) :
+    mLanes(nbLanes),
+    mLenght(length) {};
+
+  void Highway::step(double deltaTime, const std::unordered_map<int, VehicleControl> &controls)
+  {
+    for (auto &[vehicleId, vehicle] : mVehicles)
+    {
+      const auto it = controls.find(vehicleId);
+      if (it != controls.end())
+      {
+        vehicle.step(deltaTime, it->second);
+      }
+      else
+      {
+        vehicle.step(deltaTime);
+      }
+    }
+  }
+
+  void Highway::addVehicle(const Vehicle &vehicle)
+  {
+    if (mVehicles.contains((vehicle.getVehicleId())))
+    {
+      std::ostringstream msg;
+      msg << "vehicle id " << vehicle.getVehicleId() << " already in highway";
+      Logger::log(eLogLevel::WARNING, "Highway", msg.str());
+      return;
+    }
+
+    mVehicles[vehicle.getVehicleId()] = vehicle;
+  }
+
+  void Highway::removeVehicle(const int &vehicleId)
+  {
+    auto it = mVehicles.find(vehicleId);
+    if (it != mVehicles.end())
+    {
+      mVehicles.erase(it);
+    }
+    else
+    {
+      std::ostringstream msg;
+      msg << "vehicle id " << vehicleId << " not in highway";
+      Logger::log(eLogLevel::WARNING, "Highway", msg.str());
+    }
+  }
+
+} // namespace motion_planning

@@ -1,0 +1,6 @@
+.DS_Store
+temp/
+build/
+*.pyc
+*.out
+.cache/

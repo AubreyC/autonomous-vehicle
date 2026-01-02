@@ -6,6 +6,7 @@
 #include <opencv2/highgui/highgui.hpp>
 #include <opencv2/imgproc.hpp>
 
+#include "highway.hpp"
 #include "vehicle.hpp"
 
 namespace motion_planning
@@ -13,7 +14,14 @@ namespace motion_planning
   class HighwayVisualizer
   {
   public:
-    void draw(
+    void drawHighway(
+      cv::Mat &image,
+      const Highway &highway,
+      const float cameraX,
+      const float cameraY,
+      const float scaling);
+
+    void drawVehicles(
       cv::Mat &image,
       const std::vector<Vehicle> &vehicles,
       const float cameraX,
@@ -21,6 +29,24 @@ namespace motion_planning
       const float scaling);
 
   private:
+    cv::Size2d convertWorldToImage(const cv::Point2d &sizeWorld, double scaling);
+
+    cv::Point2d convertWorldToImage(
+      const cv::Point2d &pointWorld,
+      const cv::Point2d &cameraWorld,
+      const cv::Size &imageSize,
+      const double scaling);
+
+    cv::Point2d getTopLeftWorld(
+      const cv::Point2d &cameraWorld,
+      const cv::Size &imageSize,
+      const double scaling);
+
+    cv::Point2d getBottomRightWorld(
+      const cv::Point2d &cameraWorld,
+      const cv::Size &imageSize,
+      const double scaling);
+
     void drawRotatedRectangle(
       cv::Mat &image,
       cv::Point2f centerPoint,

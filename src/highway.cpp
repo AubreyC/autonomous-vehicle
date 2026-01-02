@@ -3,7 +3,7 @@
 
 namespace motion_planning
 {
-  Highway::Highway(const int nbLanes, const double length, const std::vector<Vehicle> &vehicles) :
+  Highway::Highway(const int nbLanes, const double length) :
     mLanes(nbLanes),
     mLenght(length) {};
 
@@ -49,6 +49,21 @@ namespace motion_planning
       msg << "vehicle id " << vehicleId << " not in highway";
       Logger::log(eLogLevel::WARNING, "Highway", msg.str());
     }
+  }
+
+  int Highway::getLanesNumber() const
+  {
+    return mLanes;
+  }
+
+  double Highway::getHighwayLenght() const
+  {
+    return mLenght;
+  }
+
+  double Highway::getLaneHeight() const
+  {
+    return kLaneHeight;
   }
 
 } // namespace motion_planning

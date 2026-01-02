@@ -7,6 +7,11 @@ namespace motion_planning
     mLanes(nbLanes),
     mLenght(length) {};
 
+  const std::unordered_map<int, Vehicle> &Highway::getVehicles() const
+  {
+    return mVehicles;
+  }
+
   void Highway::step(double deltaTime, const std::unordered_map<int, VehicleControl> &controls)
   {
     for (auto &[vehicleId, vehicle] : mVehicles)
@@ -19,6 +24,14 @@ namespace motion_planning
       else
       {
         vehicle.step(deltaTime);
+      }
+
+      // Wrap at the beginning:
+      if (vehicle.getState()[0] >= mLenght)
+      {
+        auto state = vehicle.getState();
+        state[0] = 0.0;
+        vehicle.setState(state);
       }
     }
   }

@@ -15,7 +15,9 @@ namespace motion_planning
     void addVehicle(const Vehicle &vehicle);
     void removeVehicle(const int &vehicleId);
 
-    void step(double deltaTime, const std::unordered_map<int, VehicleControl> &controls);
+    void step(double deltaTime, const std::unordered_map<int, VehicleControl> &controls = {});
+
+    [[nodiscard]] const std::unordered_map<int, Vehicle> &getVehicles() const;
 
     [[nodiscard]] int getLanesNumber() const;
     [[nodiscard]] double getLaneHeight() const;

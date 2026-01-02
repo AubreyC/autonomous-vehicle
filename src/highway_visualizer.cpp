@@ -126,26 +126,23 @@ namespace motion_planning
     return sizeWorld * scaling;
   }
 
-  void HighwayVisualizer::drawVehicles(
+  void HighwayVisualizer::drawVehicle(
     cv::Mat &image,
-    const std::vector<Vehicle> &vehicles,
+    const Vehicle &vehicle,
     const float cameraX,
     const float cameraY,
     const float scaling)
   {
-    for (const auto &vehicle : vehicles)
-    {
-      auto state = vehicle.getState();
+    auto state = vehicle.getState();
 
-      cv::Point2d centerPoint = convertWorldToImage(
-        cv::Point2d(state[0], state[1]), cv::Point2d(cameraX, cameraY), image.size(), scaling);
+    cv::Point2d centerPoint = convertWorldToImage(
+      cv::Point2d(state[0], state[1]), cv::Point2d(cameraX, cameraY), image.size(), scaling);
 
-      cv::Size2d rectangleSize =
-        convertWorldToImage(cv::Size2d(vehicle.getSize().y(), vehicle.getSize().x()), scaling);
+    cv::Size2d rectangleSize =
+      convertWorldToImage(cv::Size2d(vehicle.getSize().y(), vehicle.getSize().x()), scaling);
 
-      double rotationDegrees = utils::radiansToDegrees(state[3]);
-      drawRotatedRectangle(image, centerPoint, rectangleSize, rotationDegrees, COLOR_BLUE);
-    }
+    double rotationDegrees = utils::radiansToDegrees(state[3]);
+    drawRotatedRectangle(image, centerPoint, rectangleSize, rotationDegrees, COLOR_BLUE);
   }
 
   void HighwayVisualizer::drawRotatedRectangle(

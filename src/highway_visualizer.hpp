@@ -21,9 +21,9 @@ namespace motion_planning
       const float cameraY,
       const float scaling);
 
-    void drawVehicles(
+    void drawVehicle(
       cv::Mat &image,
-      const std::vector<Vehicle> &vehicles,
+      const Vehicle &vehicle,
       const float cameraX,
       const float cameraY,
       const float scaling);

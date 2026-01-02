@@ -27,7 +27,9 @@ namespace motion_planning
 
     void step(double deltaTime, const VehicleControl &control = {});
 
-    Eigen::Vector<double, 4> getState() const;
+    [[nodiscard]] Eigen::Vector<double, 4> getState() const;
+    void setState(const Eigen::Vector<double, 4> &state);
+
     int getVehicleId() const;
     int getCurrentLane() const;
     Eigen::Vector<double, 2> getSize() const;

@@ -33,6 +33,14 @@ namespace motion_planning
     mPsi += psiDot * deltaTime;
   }
 
+  void Vehicle::setState(const Eigen::Vector<double, 4> &state)
+  {
+    mPosX = state[0];
+    mPosY = state[1];
+    mVel = state[2];
+    mPsi = state[3];
+  }
+
   Eigen::Vector<double, 4> Vehicle::getState() const
   {
     return Eigen::Vector<double, 4>{mPosX, mPosY, mVel, mPsi};

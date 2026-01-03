@@ -1,5 +1,6 @@
 #include "highway_visualizer.hpp"
 #include "utils.hpp"
+#include <opencv2/core/eigen.hpp>
 
 namespace motion_planning
 {
@@ -131,18 +132,39 @@ namespace motion_planning
     const Vehicle &vehicle,
     const float cameraX,
     const float cameraY,
-    const float scaling)
+    const float scaling,
+    bool showCollisionSpace)
   {
-    auto state = vehicle.getState();
-
     cv::Point2d centerPoint = convertWorldToImage(
-      cv::Point2d(state[0], state[1]), cv::Point2d(cameraX, cameraY), image.size(), scaling);
+      cv::Point2d(vehicle.getPosX(), vehicle.getPosY()),
+      cv::Point2d(cameraX, cameraY),
+      image.size(),
+      scaling);
 
-    cv::Size2d rectangleSize =
-      convertWorldToImage(cv::Size2d(vehicle.getSize().y(), vehicle.getSize().x()), scaling);
+    std::cout << "id: " << vehicle.getVehicleId() << " " << vehicle.getPosX() << " "
+              << centerPoint.x << std::endl;
 
-    double rotationDegrees = utils::radiansToDegrees(state[3]);
+    cv::Size2d rectangleSize = convertWorldToImage(
+      cv::Size2d(vehicle.getVehicleSize().y(), vehicle.getVehicleSize().x()), scaling);
+
+    double rotationDegrees = utils::radiansToDegrees(vehicle.getHeading());
     drawRotatedRectangle(image, centerPoint, rectangleSize, rotationDegrees, COLOR_BLUE);
+
+    if (showCollisionSpace)
+    {
+      CollisionBuffer buffer = vehicle.getCollisionBuffer();
+      for (const auto &circle : buffer.collisions)
+      {
+        cv::Point2d center = convertWorldToImage(
+          cv::Point2d(circle.center.x(), circle.center.y()),
+          cv::Point2d(cameraX, cameraY),
+          image.size(),
+          scaling);
+        cv::Size2d radius = convertWorldToImage(cv::Size2d(circle.radius, 0.0), scaling);
+
+        cv::circle(image, center, radius.width, COLOR_RED, 1);
+      }
+    }
   }
 
   void HighwayVisualizer::drawRotatedRectangle(

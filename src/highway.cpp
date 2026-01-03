@@ -12,6 +12,17 @@ namespace motion_planning
     return mVehicles;
   }
 
+  double Highway::getLateralDeviation(int laneId, const Vehicle &vehicle) const
+  {
+    double centerLaneY = kLaneHeight / 2.0 + kLaneHeight * laneId;
+    return vehicle.getPosY() - centerLaneY;
+  }
+
+  double Highway::getCenterLanePosition(int laneId) const
+  {
+    return kLaneHeight / 2.0 + kLaneHeight * laneId;
+  }
+
   void Highway::step(double deltaTime, const std::unordered_map<int, VehicleControl> &controls)
   {
     for (auto &[vehicleId, vehicle] : mVehicles)
@@ -27,7 +38,7 @@ namespace motion_planning
       }
 
       // Wrap at the beginning:
-      if (vehicle.getState()[0] >= mLenght)
+      if (vehicle.getPosX() >= mLenght)
       {
         auto state = vehicle.getState();
         state[0] = 0.0;

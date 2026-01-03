@@ -26,7 +26,8 @@ namespace motion_planning
       const Vehicle &vehicle,
       const float cameraX,
       const float cameraY,
-      const float scaling);
+      const float scaling,
+      bool showCollisionSpace = false);
 
   private:
     cv::Size2d convertWorldToImage(const cv::Point2d &sizeWorld, double scaling);

@@ -12,6 +12,17 @@ namespace motion_planning
     double accel{};
   };
 
+  struct CollisionBuffer
+  {
+    struct Circle
+    {
+      Eigen::Vector<double, 2> center{};
+      double radius{};
+    };
+
+    std::vector<Circle> collisions;
+  };
+
   class Vehicle
 
   {
@@ -27,25 +38,30 @@ namespace motion_planning
 
     void step(double deltaTime, const VehicleControl &control = {});
 
-    [[nodiscard]] Eigen::Vector<double, 4> getState() const;
+    [[nodiscard]] const Eigen::Vector<double, 4> &getState() const;
     void setState(const Eigen::Vector<double, 4> &state);
 
-    int getVehicleId() const;
-    int getCurrentLane() const;
-    Eigen::Vector<double, 2> getSize() const;
+    [[nodiscard]] int getVehicleId() const;
+    [[nodiscard]] int getCurrentLane() const;
+    [[nodiscard]] Eigen::Vector<double, 2> getVehicleSize() const;
+
+    [[nodiscard]] double getPosX() const;
+    [[nodiscard]] double getPosY() const;
+    [[nodiscard]] double getVelocity() const;
+    [[nodiscard]] double getHeading() const;
+
+    [[nodiscard]] bool checkCollision(const Vehicle &other) const;
+
+    [[nodiscard]] CollisionBuffer getCollisionBuffer() const;
 
   private:
     static constexpr double kLenghtRear = 2.5;
     static constexpr double kLenghtFront = 2.5;
     static constexpr double kWidth = 2;
 
+    // Current vehicle state: [x, y, v, psi]
+    Eigen::Vector<double, 4> mState;
     int mVehicleId{};
-
-    double mPosX{};
-    double mPosY{};
-    double mVel{};
-    double mPsi{};
-
     int mLaneId{};
   };
 } // namespace motion_planning

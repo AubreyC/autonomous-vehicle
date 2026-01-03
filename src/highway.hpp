@@ -17,6 +17,9 @@ namespace motion_planning
 
     void step(double deltaTime, const std::unordered_map<int, VehicleControl> &controls = {});
 
+    [[nodiscard]] double getLateralDeviation(int laneId, const Vehicle &vehicle) const;
+    [[nodiscard]] double getCenterLanePosition(int laneId) const;
+
     [[nodiscard]] const std::unordered_map<int, Vehicle> &getVehicles() const;
 
     [[nodiscard]] int getLanesNumber() const;

@@ -141,9 +141,6 @@ namespace motion_planning
       image.size(),
       scaling);
 
-    std::cout << "id: " << vehicle.getVehicleId() << " " << vehicle.getPosX() << " "
-              << centerPoint.x << std::endl;
-
     cv::Size2d rectangleSize = convertWorldToImage(
       cv::Size2d(vehicle.getVehicleSize().y(), vehicle.getVehicleSize().x()), scaling);
 

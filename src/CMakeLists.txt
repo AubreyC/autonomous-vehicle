@@ -6,6 +6,7 @@ target_sources(main PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/highway.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/highway_visualizer.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/logging.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/PID.cpp
 )
 
 target_include_directories(main PUBLIC

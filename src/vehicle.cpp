@@ -43,7 +43,6 @@ namespace motion_planning
     // No need to check if farther appart than 2 vehicles:
     if ((other.getState().head(2) - getState().head(2)).norm() > (2 * (kLenghtFront + kLenghtRear)))
     {
-      std::cout << "false" << std::endl;
       return false;
     }
 

@@ -9,28 +9,46 @@
 
 using namespace motion_planning;
 
+bool checkCollision(const std::unordered_map<int, Vehicle> &vehicles)
+{
+  for (const auto &[idA, vehicleA] : vehicles)
+  {
+    for (const auto &[idB, vehicleB] : vehicles)
+    {
+      if (vehicleA.getVehicleId() != vehicleB.getVehicleId() && vehicleA.checkCollision(vehicleB))
+      {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 int main(int argc, char *argv[])
 {
-  cv::Mat image(600, 1200, CV_8UC3, cv::Scalar(255, 255, 255));
+  cv::Mat image(300, 600, CV_8UC3, cv::Scalar(255, 255, 255));
   HighwayVisualizer highwayVisualizer;
 
-  Highway highway(5, 50.0);
+  const int nbLanes = 5;
+  Highway highway(nbLanes, 200.0);
 
-  const int nbAgent = 20;
+  const int nbAgent = 50;
   int idxCaar = 0;
   while (idxCaar < nbAgent)
   {
+    // const double vel = utils::getRandom(0.5, 1.5);
+    const double vel = 2.0;
+
     const double posX = utils::getRandom(0.0, highway.getHighwayLenght() - 10);
-    const int laneId = utils::getRandom(0, 4);
-    Vehicle newVehicle = Vehicle(idxCaar, posX, highway.getCenterLanePosition(laneId), 1, 0);
+    const int laneId = utils::getRandom(0, nbLanes - 1);
+    Vehicle newVehicle = Vehicle(idxCaar, posX, highway.getCenterLanePosition(laneId), vel, 0);
 
     bool conflict = false;
     for (const auto &[id, vehicle] : highway.getVehicles())
     {
       if (vehicle.checkCollision(newVehicle))
       {
-        std::cout << "collision: " << vehicle.getPosX() << " " << newVehicle.getPosX() << std::endl;
-
         conflict = true;
         break;
       }
@@ -40,7 +58,6 @@ int main(int argc, char *argv[])
     {
       highway.addVehicle(newVehicle);
       idxCaar++;
-      std::cout << "idxcar: " << idxCaar << " " << newVehicle.getPosX() << std::endl;
     }
   }
 
@@ -58,8 +75,8 @@ int main(int argc, char *argv[])
 
     image.setTo(cv::Scalar(255, 255, 255)); // Or just mat.setTo(0);
 
-    double cameraX = 50.0;
-    double cameraY = 0.0;
+    double cameraX = 100.0;
+    double cameraY = 10.0;
 
     for (const auto &[vehicleId, vehicle] : highway.getVehicles())
     {
@@ -72,7 +89,14 @@ int main(int argc, char *argv[])
     // std::cout << "cameraX: " << cameraX << std::endl;
     highwayVisualizer.drawHighway(image, highway, cameraX, cameraY, 6.0);
 
-    cv::imshow("Rotated Rectangle Example", image);
-    cv::waitKey(1);
+    if (checkCollision(highway.getVehicles()))
+    {
+      std::cout << "collisions" << std::endl;
+      // return 0;
+    }
+    cv::imshow("Highway traffic", image);
+    std::string name = "demos/highway_" + std::to_string(frameIdx) + ".jpg";
+    cv::imwrite(name, image);
+    cv::waitKey(0);
   }
 }
